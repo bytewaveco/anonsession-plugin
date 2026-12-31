@@ -28,6 +28,8 @@ If the `anonsession` MCP server is connected:
 4. If the user asks to add an allowed origin or tune session TTLs and grants `projects:write` + `projects:ops:read`, use `update_project_settings` (two-step confirmation with `idempotency_key`).
 5. Never ask the user to paste `sk_...` or `whsec_...` into chat. Reference `ANONSESSION_PROJECT_ID`, `ANONSESSION_SECRET_KEY`, `ANONSESSION_WEBHOOK_SECRET`, and public `ANONSESSION_PK` (e.g., `NEXT_PUBLIC_ANONSESSION_PK` / `NUXT_PUBLIC_ANONSESSION_PK`) via environment variables.
 
+If the user does not have an AnonSession account yet, connect to the unauthenticated **Guest MCP** at `https://anonsession.com/mcp/guest` (or `POST https://manage.anonsession.com/guest/projects`) and call `create_project` to get a sandboxed claimable guest project (100 sessions, 7-day expiry), `publishable_key`, one-time `secret_key`, and a `claim_url` (`https://anonsession.com/dashboard/#claim=...`) for the user to claim later with zero key changes.
+
 If the MCP is not connected, read the bundled references instead:
 - Auth provider integration patterns: [references/providers.md](references/providers.md)
 - All 13 official SDK packages and snippets: [references/sdks.md](references/sdks.md)

@@ -41,5 +41,7 @@ And add the remote MCP server (`https://anonsession.com/mcp`) in your client con
 
 - Documentation: https://anonsession.com/docs/
 - Remote MCP setup: https://anonsession.com/mcp/
+- No-account Guest MCP: `https://anonsession.com/mcp/guest` (`create_project`, `get_guest_project_status`, `get_integration_guide`)
 - Official SDKs (13 languages): https://github.com/bytewaveco/anonsession-sdk
+- Official Examples (Next.js, Nuxt 4, TanStack Start, Vite + React, Hono on Cloudflare, FastAPI): https://github.com/bytewaveco/anonsession-examples
 - Full LLM playbook: https://anonsession.com/llms-full.txt
