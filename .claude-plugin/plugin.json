@@ -1,0 +1,15 @@
+{
+  "$schema": "https://www.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "anonsession",
+  "displayName": "AnonSession",
+  "version": "1.0.0",
+  "description": "Add anonymous guest sessions and progressive account upgrades to any app alongside Clerk, WorkOS, Auth0, Auth.js, Better Auth, Supabase, or no auth. Bundles the remote AnonSession MCP server and the add-guest-sessions skill.",
+  "author": {
+    "name": "Bytewave",
+    "url": "https://anonsession.com"
+  },
+  "homepage": "https://anonsession.com/mcp/",
+  "repository": "https://github.com/bytewaveco/anonsession-plugin",
+  "license": "MIT",
+  "keywords": ["auth", "anonymous-sessions", "guest-sessions", "workos", "clerk", "auth0", "authjs", "mcp"]
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "anonsession": {
+      "type": "http",
+      "url": "https://anonsession.com/mcp"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "anonsession",
+  "description": "Official AnonSession plugin and skills for adding guest sessions and progressive account upgrades.",
+  "owner": {
+    "name": "Bytewave",
+    "email": "support@anonsession.com"
+  },
+  "plugins": [
+    {
+      "name": "anonsession",
+      "description": "Remote AnonSession MCP server plus the add-guest-sessions skill for wiring anonymous guest sessions and account claims across 13 SDKs.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Bytewave"
+      },
+      "source": "./"
+    }
+  ]
+}
