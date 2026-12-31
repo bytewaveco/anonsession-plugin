@@ -28,7 +28,7 @@ If the `anonsession` MCP server is connected:
 4. If the user asks to add an allowed origin or tune session TTLs and grants `projects:write` + `projects:ops:read`, use `update_project_settings` (two-step confirmation with `idempotency_key`).
 5. Never ask the user to paste `sk_...` or `whsec_...` into chat. Reference `ANONSESSION_PROJECT_ID`, `ANONSESSION_SECRET_KEY`, `ANONSESSION_WEBHOOK_SECRET`, and public `ANONSESSION_PK` (e.g., `NEXT_PUBLIC_ANONSESSION_PK` / `NUXT_PUBLIC_ANONSESSION_PK`) via environment variables.
 
-If the user does not have an AnonSession account yet, connect to the unauthenticated **Guest MCP** at `https://anonsession.com/mcp/guest` (or `POST https://manage.anonsession.com/guest/projects`) and call `create_project` to get a sandboxed claimable guest project (100 sessions, 7-day expiry), `publishable_key`, one-time `secret_key`, and a `claim_url` (`https://anonsession.com/dashboard/#claim=...`) for the user to claim later with zero key changes.
+If the user does not have an AnonSession account yet, connect to the unauthenticated **Guest MCP** at `https://anonsession.com/mcp/guest` (or `POST https://manage.anonsession.com/guest/projects`) and call `create_project` to get a sandboxed claimable guest project (100 sessions, 7-day expiry), a `publishable_key`, and a `claim_url` (`https://anonsession.com/dashboard/#claim=...`) for the user to claim later with zero key changes. `secret_key` is `null` by default. Pass `include_secret_key: true` only when you will write it straight to a server-side env file, because it is shown once and enters your context.
 
 If the MCP is not connected, read the bundled references instead:
 - Auth provider integration patterns: [references/providers.md](references/providers.md)
@@ -48,6 +48,7 @@ If the MCP is not connected, read the bundled references instead:
 4. **Account claim & idempotent data merge**:
    - Add a same-origin claim endpoint (`POST /api/claim-guest`) that verifies the signed-in provider session, checks `Sec-Fetch-Site === "same-origin"` (or CSRF token), and calls `anon.claim(null, { provider, userId, claimCode })` (or embedded cookie claim if using `transport: "cookie"` behind a same-site proxy).
    - After sign-in completes in the UI, call `startHandoff()` → `POST /api/claim-guest` (with retries using the same `claimCode`) → `pollHandoff(handoff)` to clear local guest credentials.
+   - The client stops after a claim. If sign-out does not reload the page, call `await guest.reset()` before you start a new guest.
    - Implement **idempotent** `onPromote` (moves any pre-existing rows saved under `userId` to `principalId`) and `onMerge` (moves guest rows from `fromPrincipalId` to `toPrincipalId`, handling unique key conflicts safely so retries never duplicate or fail).
 
 ## 4. Security invariants (never violate)
@@ -61,4 +62,4 @@ If the MCP is not connected, read the bundled references instead:
 
 1. Add the required env vars to `.env.example` (never `.env` with real secrets).
 2. Run the project's typecheck, build, and test suite.
-3. Verify the guest flow end-to-end: signed-out write saves under `prn_...` → sign-in triggers `/api/claim-guest` → existing guest rows remain accessible under the signed-in account (and merge cleanly if the account already existed).
+3. Verify the guest flow end-to-end: signed-out write saves under `prn_...` → sign-in triggers `/api/claim-guest` → existing guest rows remain accessible under the signed-in account (and merge cleanly if the account already existed) → sign-out starts a new, empty guest.
