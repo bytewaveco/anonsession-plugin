@@ -21,7 +21,9 @@ Detect before writing code:
 
 ## 2. Use the AnonSession MCP when available
 
-If the `anonsession` MCP server is connected:
+Use the bundled `anonsession` server for existing account projects. Without an account, use `anonsession-guest` for `get_integration_guide`, `create_project`, and `get_guest_project_status`. If both servers are connected, fetch the guide from the server you're using for the project.
+
+For an account project, use the connected `anonsession` server as follows.
 1. Call `get_context` first to inspect available projects, roles, and granted scopes.
 2. Call `get_integration_guide` for the exact matching topic (`quickstart`, `browser`, `server`, `claims`, `merge-guest-data`, `clerk-anonymous-users`, `workos-guest-sessions`, `authjs-guest-users`, or any SDK slug such as `python`, `rust`, `go`, etc.).
 3. If the user grants `projects:ops:read`, inspect `get_project_settings` to verify `allowed_origins` includes the app's local dev and production origins.
