@@ -4,13 +4,30 @@ Official agent plugin for [AnonSession](https://anonsession.com) — anonymous g
 
 ## What's included
 
-- **Remote MCP server (`.mcp.json`)** — connects to `https://anonsession.com/mcp` via Streamable HTTP with OAuth 2.1 + PKCE (`projects:read`, `projects:ops:read`, `projects:write`, `credits:checkout`).
+- **Guest MCP (`anonsession-guest`)** — connects to `https://anonsession.com/mcp/guest` without sign-in. Fetch integration guides, create a sandbox project, or check its status.
+- **Account MCP (`anonsession`)** — connects to `https://anonsession.com/mcp` via Streamable HTTP with OAuth 2.1 + PKCE (`projects:read`, `projects:ops:read`, `projects:write`, `credits:checkout`).
   - Inspect project context, balances, daily usage, sessions, claims, safe settings, and webhook delivery logs.
   - Fetch full inline Markdown integration guides for 23 topics and all 13 SDKs.
   - Update allowed origins and session lifetimes with two-step confirmation, send test webhooks, configure low-balance alerts, and create credit checkouts.
 - **`add-guest-sessions` skill (`skills/add-guest-sessions/SKILL.md`)** — detects your app's framework and existing auth provider, wires guest session creation + local zero-hop JWKS verification + idempotent `onMerge`/`onPromote` claim handlers, and verifies security boundaries.
 
 ## Install
+
+### Cursor
+
+In Cursor chat, run `/add-plugin`, search for `anonsession` in the Marketplace, and select **AnonSession** by **Bytewave**. If the listing is unavailable, install from a local checkout instead.
+
+To install locally on macOS or Linux, copy the plugin files from the root of this checkout, then reload Cursor. Use a real directory because Cursor can reject symlinks outside its local plugins folder.
+
+```bash
+dest="$HOME/.cursor/plugins/local/anonsession"
+mkdir -p "$dest"
+cp -R .cursor-plugin assets skills mcp.json "$dest/"
+```
+
+Cursor reads [mcp.json](mcp.json) and the [add-guest-sessions skill](skills/add-guest-sessions/SKILL.md) from the plugin. Approve the servers in **Cursor Settings → Tools & MCP**. Use `anonsession-guest` immediately, or connect `anonsession` and complete OAuth to manage an existing project.
+
+In a new chat, try `Use add-guest-sessions to let visitors save a draft before signing up and keep it after sign-in.`
 
 ### Claude Code
 
@@ -20,6 +37,14 @@ Official agent plugin for [AnonSession](https://anonsession.com) — anonymous g
 ```
 
 ### Grok Build
+
+Install directly from GitHub in the terminal after reviewing the plugin.
+
+```bash
+grok plugin install bytewaveco/anonsession-plugin --trust
+```
+
+For clients that support a marketplace plugin at the repository root, you can also use the chat commands below.
 
 ```text
 /plugin marketplace add bytewaveco/anonsession-plugin

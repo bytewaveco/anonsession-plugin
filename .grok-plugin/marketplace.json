@@ -4,7 +4,8 @@
   "plugins": [
     {
       "name": "anonsession",
-      "description": "Remote AnonSession MCP server plus the add-guest-sessions skill for wiring anonymous guest sessions and account claims across 13 SDKs.",
+      "description": "Account and guest AnonSession MCP servers plus the add-guest-sessions skill for wiring anonymous guest sessions and account claims across 13 SDKs.",
+      "version": "1.1.0",
       "source": "./"
     }
   ]

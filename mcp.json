@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "anonsession": {
+      "url": "https://anonsession.com/mcp"
+    },
+    "anonsession-guest": {
+      "url": "https://anonsession.com/mcp/guest"
+    }
+  }
+}

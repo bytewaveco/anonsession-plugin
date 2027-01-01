@@ -3,6 +3,10 @@
     "anonsession": {
       "type": "http",
       "url": "https://anonsession.com/mcp"
+    },
+    "anonsession-guest": {
+      "type": "http",
+      "url": "https://anonsession.com/mcp/guest"
     }
   }
 }
