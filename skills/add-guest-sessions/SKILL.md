@@ -48,7 +48,7 @@ If the MCP is not connected, read the bundled references instead:
 4. **Account claim & idempotent data merge**:
    - Add a same-origin claim endpoint (`POST /api/claim-guest`) that verifies the signed-in provider session, checks `Sec-Fetch-Site === "same-origin"` (or CSRF token), and calls `anon.claim(null, { provider, userId, claimCode })` (or embedded cookie claim if using `transport: "cookie"` behind a same-site proxy).
    - After sign-in completes in the UI, call `startHandoff()` → `POST /api/claim-guest` (with retries using the same `claimCode`) → `pollHandoff(handoff)` to clear local guest credentials.
-   - The client stops after a claim. If sign-out does not reload the page, call `await guest.reset()` before you start a new guest.
+   - The client stops after a claim. If sign-out does not reload the page, call `if (guest.isClaimed()) await guest.reset()` before you start a new guest. The check keeps the work of a guest whose claim failed.
    - Implement **idempotent** `onPromote` (moves any pre-existing rows saved under `userId` to `principalId`) and `onMerge` (moves guest rows from `fromPrincipalId` to `toPrincipalId`, handling unique key conflicts safely so retries never duplicate or fail).
 
 ## 4. Security invariants (never violate)
