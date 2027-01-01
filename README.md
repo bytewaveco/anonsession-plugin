@@ -25,7 +25,10 @@ mkdir -p "$dest"
 cp -R .cursor-plugin assets skills mcp.json "$dest/"
 ```
 
-Cursor reads [mcp.json](mcp.json) and the [add-guest-sessions skill](skills/add-guest-sessions/SKILL.md) from the plugin. Approve the servers in **Cursor Settings → Tools & MCP**. Use `anonsession-guest` immediately, or connect `anonsession` and complete OAuth to manage an existing project.
+Cursor reads [mcp.json](mcp.json) and the [add-guest-sessions skill](skills/add-guest-sessions/SKILL.md) from the plugin. In **Cursor Settings → Tools & MCP**, approve the servers you need.
+
+- `plugin-anonsession-anonsession-guest` works without sign-in.
+- `plugin-anonsession-anonsession` prompts you to complete OAuth to manage existing projects.
 
 In a new chat, try `Use add-guest-sessions to let visitors save a draft before signing up and keep it after sign-in.`
 
@@ -60,10 +63,11 @@ git clone --depth 1 https://github.com/bytewaveco/anonsession-plugin.git /tmp/an
 cp -R /tmp/anonsession-plugin/skills/add-guest-sessions ~/.codex/skills/add-guest-sessions
 ```
 
-And add the remote MCP server (`https://anonsession.com/mcp`) in your client config. See [anonsession.com/mcp](https://anonsession.com/mcp/) for one-click setup prompts and client configs.
+In your client config, add `https://anonsession.com/mcp/guest` for guest access or `https://anonsession.com/mcp` for account access. You can configure both. See [anonsession.com/mcp](https://anonsession.com/mcp/) for one-click setup prompts and client configs.
 
 ## Links
 
+- [Privacy](https://anonsession.com/privacy/)
 - Documentation: https://anonsession.com/docs/
 - Remote MCP setup: https://anonsession.com/mcp/
 - No-account Guest MCP: `https://anonsession.com/mcp/guest` (`create_project`, `get_guest_project_status`, `get_integration_guide`)
